@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 $salida = "D:\_dev\GitHub\QBRSE-maps"
-$imagenes = Join-Path $PSScriptRoot "images"
+$imagenes = Join-Path (Split-Path $PSScriptRoot -Parent) "images"
 $fileBank = "D:\SteamLibrary\steamapps\common\Arma 3 Tools\FileBank\FileBank.exe"
 $mapas = @(
     @{ World = "Altis"; Image = "Altis.jpg" },
@@ -8,7 +8,16 @@ $mapas = @(
     @{ World = "Malden"; Image = "Malden.jpg" },
     @{ World = "Tanoa"; Image = "Tanoa.jpg" },
     @{ World = "Enoch"; Image = "Livonia.jpg" },
-    @{ World = "SefrouRamal"; Image = "Sefrou-Ramal.jpg" }
+    @{ World = "SefrouRamal"; Image = "Sefrou-Ramal.jpg" },
+    @{ World = "Cam_Lao_Nam"; Image = "cam-lao-nam.jpg" },
+    @{ World = "vn_khe_sanh"; Image = "khe-sanh.jpg" },
+    @{ World = "vn_the_bra"; Image = "the-bra.jpg" },
+    @{ World = "gm_weferlingen_summer"; Image = "weferlingen-summer.jpg" },
+    @{ World = "gm_weferlingen_winter"; Image = "weferlingen-winter.jpg" },
+    @{ World = "csla_gabreta"; Image = "gabreta.jpg" },
+    @{ World = "SPE_Normandy"; Image = "normandia.jpg" },
+    @{ World = "SPE_Mortain"; Image = "mortain.jpg" },
+    @{ World = "rf_al_dhafra"; Image = "al-dhafra.jpg" }
 )
 
 if (-not (Test-Path -LiteralPath $salida -PathType Container)) {

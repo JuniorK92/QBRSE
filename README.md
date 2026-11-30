@@ -50,7 +50,7 @@ Para compilar una carpeta de misión a un archivo `.pbo` funcional sin binarizar
 Desde PowerShell, ejecuta el script desde la carpeta del proyecto. `armake_w64.exe` y `CfgConvert.exe` deben estar en `PATH` o indicarse con `-ArmakePath`/`-CfgConvertPath`:
 
 ```powershell
-.\build_maps.ps1 -WorldNames Altis,Stratis,Malden,Tanoa,Enoch,SefrouRamal `
+.\_general\build_maps.ps1 -WorldNames Altis,Stratis,Malden,Tanoa,Enoch,SefrouRamal,Cam_Lao_Nam,vn_khe_sanh,vn_the_bra,gm_weferlingen_summer,gm_weferlingen_winter,csla_gabreta,SPE_Normandy,SPE_Mortain,rf_al_dhafra `
   -ArmakePath "C:\Tools\armake_w64.exe" `
   -CfgConvertPath "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\CfgConvert\CfgConvert.exe"
 ```
@@ -59,19 +59,25 @@ El script crea carpetas `<Mision>.<worldName>` y sus `.pbo` en `..\QBRSE-maps` (
 
 La lógica SQF escala los radios existentes con `worldSize`, valida las posiciones contra agua y utiliza puntos editoriales solo en Altis; para otros mapas busca terreno seco dinámicamente. Los 150 marcadores estáticos `ban_marker_*` se ocultan en todos los mapas, pero sus exclusiones solo se aplican en Altis, que es el terreno al que pertenecen.
 
-Classnames (worldName) disponibles en mi Arma 3
+Classnames (`worldName`) incluidos en la generación
 
-Altis: Altis
+- Altis: `Altis`
+- Stratis: `Stratis`
+- Malden 2035: `Malden`
+- Tanoa (Apex): `Tanoa`
+- Livonia (Contact): `Enoch`
+- Sefrou-Ramal (Western Sahara): `SefrouRamal`
+- Cam Lao Nam (S.O.G. Prairie Fire): `Cam_Lao_Nam`
+- Khe Sanh (S.O.G. Prairie Fire): `vn_khe_sanh`
+- The Bra (S.O.G. Prairie Fire): `vn_the_bra`
+- Weferlingen Summer (Global Mobilization): `gm_weferlingen_summer`
+- Weferlingen Winter (Global Mobilization): `gm_weferlingen_winter`
+- Gabreta (CSLA Iron Curtain): `csla_gabreta`
+- Normandy (Spearhead 1944): `SPE_Normandy`
+- Mortain (Spearhead 1944): `SPE_Mortain`
+- Al-Dhafra (Reaction Forces): `rf_al_dhafra` (verifica el classname en Eden/Launcher; `maps_info.md` lo marca como pendiente de confirmar)
 
-Stratis: Stratis
-
-Malden 2035: Malden
-
-Tanoa (Apex): Tanoa
-
-Livonia (Contact): Enoch
-
-Sefrou-Ramal (Western Sahara): SefrouRamal
+Para compilar mapas de Creator DLC, habilita el DLC correspondiente en Arma 3 Launcher. `build_all_maps.ps1` asigna a cada mapa su imagen correspondiente en `images/` y conserva `Default.jpg` como respaldo si falta alguna. Los mapas adicionales y sus classnames se basan en [`maps_info.md`](./_general/maps_info.md); confirma los terrenos dudosos en tu instalación antes de compilar.
 
 ## 4. Rutas de Despliegue Local
 Escenarios Singleplayer (.pbo compilados):<Directorio_Instalacion_Arma3>\Missions\

@@ -11,7 +11,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$baseDirectory = [System.IO.Path]::GetFullPath($PSScriptRoot)
+$baseDirectory = [System.IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
 $mapDisplayNames = @{
     Altis = "Altis"
     Stratis = "Stratis"
@@ -19,6 +19,15 @@ $mapDisplayNames = @{
     Tanoa = "Tanoa"
     Enoch = "Livonia"
     SefrouRamal = "Sefrou-Ramal"
+    Cam_Lao_Nam = "Cam Lao Nam"
+    vn_khe_sanh = "Khe Sanh"
+    vn_the_bra = "The Bra"
+    gm_weferlingen_summer = "Weferlingen Summer"
+    gm_weferlingen_winter = "Weferlingen Winter"
+    csla_gabreta = "Gabreta"
+    SPE_Normandy = "Normandy"
+    SPE_Mortain = "Mortain"
+    rf_al_dhafra = "Al-Dhafra"
 }
 
 if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
@@ -71,7 +80,7 @@ elseif (-not (Test-Path -LiteralPath $CfgConvertPath -PathType Leaf)) {
 
 New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
 $sourceItems = Get-ChildItem -LiteralPath $baseDirectory -Force |
-    Where-Object { $_.Name -ne ".git" -and $_.Name -ne "build_maps.ps1" }
+    Where-Object { $_.Name -ne ".git" -and $_.Name -ne "_general" }
 
 foreach ($worldName in $WorldNames) {
     $worldName = $worldName.Trim()
